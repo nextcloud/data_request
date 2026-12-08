@@ -2,6 +2,7 @@ OC.L10N.register(
     "data_request",
     {
     "sent!" : "enviat!",
+    "Already requested, please try again later." : "Ja s'ha sol·licitat; torneu-ho a provar més tard.",
     "Request failed" : "La petició ha fallat",
     "No administrator could have been contacted." : "No s’ha pogut contactar amb cap administrador.",
     "Personal data export request" : "Sol·licitud d'exportació de dades de caràcter personal",
