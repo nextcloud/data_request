@@ -1,19 +1,20 @@
 { "translations": {
     "sent!" : "verstuurd!",
+    "Already requested, please try again later." : "Al aangevraagd. Probeer het later opnieuw.",
     "Request failed" : "Aanvraag mislukt",
-    "No administrator could have been contacted." : "Er kon geen administrator worden gecontacteerd.",
-    "Personal data export request" : "Persoonlijke gegevens export verzoek",
+    "No administrator could have been contacted." : "Er kon geen beheerder worden bereikt.",
+    "Personal data export request" : "Verzoek om export van persoonsgegevens",
     "Hello %s," : "Hallo %s,",
-    "The user %s, identified by user id \"%s\", has requested an export of their personal data. Please take action accordingly." : "Gebruiker %s, geïndentificeerd als gebruiker \"%s\", heeft een export van zijn/haar persoonlijke gegevens aangevraagd. Neem benodigde acties.",
-    "Account deletion request" : "Account verwijderings verzoek",
-    "The user %s, identified by user id \"%s\", has requested to delete their account. Please take action accordingly." : "Gebruiker %s, geïdentificeerd als gebruiker \"%s\", heeft verwijdering van zijn/haar account aangevraagd. Neem de benodigde acties.",
-    "No administrator has set an email address" : "Er is geen administrator e-mail adres bekend.",
-    "Data Request" : "Verzoek gegevens",
+    "The user %s, identified by user id \"%s\", has requested an export of their personal data. Please take action accordingly." : "Gebruiker %s, met gebruikers-ID \"%s\", heeft een export van de eigen persoonsgegevens aangevraagd. Onderneem de nodige actie.",
+    "Account deletion request" : "Verzoek om accountverwijdering",
+    "The user %s, identified by user id \"%s\", has requested to delete their account. Please take action accordingly." : "Gebruiker %s, met gebruikers-ID \"%s\", heeft gevraagd het account te verwijderen. Onderneem de nodige actie.",
+    "No administrator has set an email address" : "Er is geen beheerder met een e-mailadres",
+    "Data Request" : "Gegevensverzoek",
     "Request your data from the admins" : "Vraag je gegevens op bij de beheerder",
-    "Enable your users to request an export or deletion of their data. According options are added to the personal settings section. Administrators will be notified by email about the request." : "Laat je gebruiker een export van je gegevens aanvragen. Deze opties zijn toegevoegd aan de sectie persoonlijke instellingen. Beheerders worden via e-mail geïnformeerd over het verzoek.",
+    "Enable your users to request an export or deletion of their data. According options are added to the personal settings section. Administrators will be notified by email about the request." : "Laat je gebruikers een export of verwijdering van hun gegevens aanvragen. De bijbehorende opties worden toegevoegd aan de persoonlijke instellingen. Beheerders krijgen een e-mail over het verzoek.",
     "Account" : "Account",
-    "You can request an export of your data or account deletion from the system administrator. This can take up to 30 days." : "Je kunt een verzoek indienen voor een export van je gegevens, of verwijdering van je account door een systeem administrator. Dit kan tot 30 dagen duren.",
-    "Request data export" : "Export gegevens aanvragen",
-    "Request account deletion" : "Verwijdering van account aanvragen "
+    "You can request an export of your data or account deletion from the system administrator. This can take up to 30 days." : "Je kunt bij de systeembeheerder een export van je gegevens of verwijdering van je account aanvragen. Dit kan tot 30 dagen duren.",
+    "Request data export" : "Gegevensexport aanvragen",
+    "Request account deletion" : "Verwijdering van account aanvragen"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
