@@ -14,6 +14,15 @@
 
 💬 Automatic Email sending 
 
+## Audit log
+
+With the `admin_audit` app enabled, the following actions are written to the audit log:
+
+| Operation | Logged when |
+| --- | --- |
+| `data_request.export.requested` | A user requested an export of their personal data and at least one administrator was notified |
+| `data_request.deletion.requested` | A user requested the deletion of their account and at least one administrator was notified |
+
 ## Bugs
 
 https://github.com/nextcloud/data_request/issues
