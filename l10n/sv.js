@@ -12,11 +12,11 @@ OC.L10N.register(
     "The user %s, identified by user id \"%s\", has requested to delete their account. Please take action accordingly." : "Användaren %s, med användar-ID \"%s\", har begärt att kontot tas bort. Vidta lämpliga åtgärder.",
     "No administrator has set an email address" : "Ingen administratör har angett någon e-postadress",
     "Data Request" : "Databegäran",
-    "Request your data from the admins" : "Begär dina uppgifter från administratörerna",
+    "Request your data from the admins" : "Begär att administratörerna lämnar ut dina uppgifter",
     "Enable your users to request an export or deletion of their data. According options are added to the personal settings section. Administrators will be notified by email about the request." : "Gör det möjligt för användare att begära export eller borttagning av sina uppgifter. Motsvarande alternativ läggs till i de personliga inställningarna. Administratörer aviseras via e-post om begäran.",
     "Account" : "Konto",
     "You can request an export of your data or account deletion from the system administrator. This can take up to 30 days." : "Du kan begära en export av dina uppgifter eller att systemadministratören tar bort ditt konto. Detta kan ta upp till 30 dagar.",
-    "Request data export" : "Begär export av data",
-    "Request account deletion" : "Begär borttagning av konto"
+    "Request data export" : "Begär export av dina uppgifter",
+    "Request account deletion" : "Begär att kontot tas bort"
 },
 "nplurals=2; plural=(n != 1);");
