@@ -16,7 +16,8 @@ export default defineConfig({
 			})
 
 			// starting Nextcloud testing container with specified server branch
-			return startNextcloud(process.env.BRANCH)
+			// Bind a host port: Docker 29 dropped NetworkSettings.IPAddress, which beta.15 relies on
+			return startNextcloud(process.env.BRANCH, true, { exposePort: 8080 })
 				.then((ip) => {
 					// Setting container's IP as base Url
 					config.baseUrl = `http://${ip}/index.php`
