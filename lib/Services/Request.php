@@ -7,8 +7,10 @@
 
 namespace OCA\DataRequest\Services;
 
+use OCA\DataRequest\AuditLog\Operation;
 use OCA\DataRequest\Exceptions\HintedRuntime;
 use OCP\Defaults;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IConfig;
 use OCP\IGroupManager;
 use OCP\IL10N;
@@ -37,6 +39,7 @@ class Request {
 		IUserSession $userSession,
 		IL10N $l,
 		Defaults $defaults,
+		private IEventDispatcher $eventDispatcher,
 	) {
 		$this->groupManager = $groupManager;
 		$this->mailer = $mailer;
@@ -51,12 +54,18 @@ class Request {
 		$this->sendRequest(function (IUser $r): IEMailTemplate {
 			return $this->getExportTemplate($r);
 		});
+		$this->eventDispatcher->dispatchTyped(Operation::ExportRequested->event('User %s requested an export of their personal data', [
+			'userId' => $this->requester->getUID(),
+		]));
 	}
 
 	public function sendDeleteRequest(): void {
 		$this->sendRequest(function (IUser $r): IEMailTemplate {
 			return $this->getDeletionTemplate($r);
 		});
+		$this->eventDispatcher->dispatchTyped(Operation::DeletionRequested->event('User %s requested the deletion of their account', [
+			'userId' => $this->requester->getUID(),
+		]));
 	}
 
 	protected function sendRequest(callable $templateGenerator): void {
