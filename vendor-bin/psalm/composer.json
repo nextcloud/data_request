@@ -1,10 +1,10 @@
 {
     "require-dev": {
-        "vimeo/psalm": "^5.26"
+        "vimeo/psalm": "^6.21.5"
     },
     "config": {
         "platform": {
-            "php": "8.2"
+            "php": "8.2.27"
         }
     }
 }
