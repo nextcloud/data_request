@@ -16,7 +16,7 @@ class Personal implements ISettings {
 	}
 
 	public function getSection(): string {
-		return 'personal-info';
+		return 'profile-contact';
 	}
 
 	public function getPriority(): int {
