@@ -15,6 +15,7 @@ use OCP\L10N\IFactory;
 use OCP\Log\Audit\CriticalActionPerformedEvent;
 use OCP\Mail\IEMailTemplate;
 use OCP\Mail\IMailer;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * SPDX-FileCopyrightText: 2018 Nextcloud GmbH and Nextcloud contributors
@@ -96,16 +97,14 @@ class RequestTest extends \Test\TestCase {
 		return $service;
 	}
 
-	public function auditProvider(): array {
+	public static function auditProvider(): array {
 		return [
 			['sendExportRequest', Operation::ExportRequested, 'User %s requested an export of their personal data'],
 			['sendDeleteRequest', Operation::DeletionRequested, 'User %s requested the deletion of their account'],
 		];
 	}
 
-	/**
-	 * @dataProvider auditProvider
-	 */
+	#[DataProvider('auditProvider')]
 	public function testRequestLogsAuditEvent(string $method, Operation $operation, string $message): void {
 		$this->user->method('getUID')
 			->willReturn('beren');
@@ -120,9 +119,7 @@ class RequestTest extends \Test\TestCase {
 		$this->getServiceWithSendRequest()->$method();
 	}
 
-	/**
-	 * @dataProvider auditProvider
-	 */
+	#[DataProvider('auditProvider')]
 	public function testFailedRequestIsNotLogged(string $method): void {
 		$this->eventDispatcher->expects($this->never())
 			->method('dispatchTyped');
@@ -131,7 +128,7 @@ class RequestTest extends \Test\TestCase {
 		$this->getServiceWithSendRequest(new HintedRuntime('No mail was sent successfully', 'hint'))->$method();
 	}
 
-	public function templateProvider() {
+	public static function templateProvider() {
 		return [
 			[
 				'getExportTemplate',
@@ -147,11 +144,11 @@ class RequestTest extends \Test\TestCase {
 	}
 
 	/**
-	 * @dataProvider templateProvider
 	 * @param $method
 	 * @param $templateId
 	 * @param $expectedSubject
 	 */
+	#[DataProvider('templateProvider')]
 	public function testTemplates($method, $templateId, $expectedSubject) {
 		$adminUid = 'elu-thingol';
 		$adminName = 'Elu Thingol';
@@ -206,48 +203,34 @@ class RequestTest extends \Test\TestCase {
 		$this->assertSame($template, $result);
 	}
 
-	public function adminProvider() {
-		$admin1 = $this->createMock(IUser::class);
-
-		$admin2 = $this->createMock(IUser::class);
-		$admin2->expects($this->any())
-			->method('getEMailAddress')
-			->willReturn('admin2@sindar.gov');
-
-		$admin3 = $this->createMock(IUser::class);
-		$admin3->expects($this->any())
-			->method('getEMailAddress')
-			->willReturn('admin3@sindar.gov');
-
-		$admin4 = $this->createMock(IUser::class);
-
-		$admin5 = $this->createMock(IUser::class);
-		$admin5->expects($this->any())
-			->method('getEMailAddress')
-			->willReturn('admin5@sindar.gov');
-
+	public static function adminProvider() {
 		return [
 			[
-				[ $admin1 ],
+				[ null ],
 				0
 			],
 			[
-				[ $admin2 ],
+				[ 'admin2@sindar.gov' ],
 				1
 			],
 			[
-				[ $admin3, $admin4, $admin5 ], // for whatever reasons, reusing $admin1 and $admin2 would fail on CI
+				[ 'admin3@sindar.gov', null, 'admin5@sindar.gov' ],
 				2
 			]
 		];
 	}
 
 	/**
-	 * @dataProvider adminProvider
-	 * @param $admins
+	 * @param list<?string> $adminEmails one entry per admin, null for an admin without an email address
 	 * @param $adminsWithEmail
 	 */
-	public function testGetAdmins($admins, $adminsWithEmail) {
+	#[DataProvider('adminProvider')]
+	public function testGetAdmins($adminEmails, $adminsWithEmail) {
+		$admins = array_map(
+			fn (?string $email): IUser => $this->createConfiguredMock(IUser::class, ['getEMailAddress' => $email]),
+			$adminEmails,
+		);
+
 		$adminGroup = $this->createMock(IGroup::class);
 		$adminGroup->expects($this->once())
 			->method('searchUsers')
@@ -267,7 +250,7 @@ class RequestTest extends \Test\TestCase {
 		$this->assertSame($adminsWithEmail, count($result));
 	}
 
-	public function mailerSendProvider() {
+	public static function mailerSendProvider() {
 		return [
 			[
 				false, [], true
@@ -282,11 +265,11 @@ class RequestTest extends \Test\TestCase {
 	}
 
 	/**
-	 * @dataProvider mailerSendProvider
 	 * @param $sendThrowsException
 	 * @param $sendResult
 	 * @param $expectedResult
 	 */
+	#[DataProvider('mailerSendProvider')]
 	public function testSendMail($sendThrowsException, $sendResult, $expectedResult) {
 		$adminName = 'Elu Thingol';
 		$adminMail = 'elu-thingol@sindar.gov';

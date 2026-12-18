@@ -12,6 +12,7 @@ use OCA\DataRequest\Exceptions\HintedRuntime;
 use OCA\DataRequest\Services\Request;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\IRequest;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class DataRequestControllerTest extends \Test\TestCase {
 
@@ -39,7 +40,7 @@ class DataRequestControllerTest extends \Test\TestCase {
 		);
 	}
 
-	public function processDataProvider() {
+	public static function processDataProvider() {
 		return [
 			[
 				'sendExportRequest',
@@ -65,11 +66,11 @@ class DataRequestControllerTest extends \Test\TestCase {
 	}
 
 	/**
-	 * @dataProvider processDataProvider
 	 * @param string $serviceMethod
 	 * @param bool $causeException
 	 * @param int $expectStatus
 	 */
+	#[DataProvider('processDataProvider')]
 	public function testRequests($serviceMethod, $causeException, $expectStatus) {
 		$mocker = $this->requestService->expects($this->once())
 			->method($serviceMethod);
