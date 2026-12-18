@@ -1,7 +1,7 @@
 OC.L10N.register(
     "data_request",
     {
-    "sent!" : "verstuurd!",
+    "sent!" : "verzonden!",
     "Already requested, please try again later." : "Al aangevraagd. Probeer het later opnieuw.",
     "Request failed" : "Aanvraag mislukt",
     "No administrator could have been contacted." : "Er kon geen beheerder worden bereikt.",
