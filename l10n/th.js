@@ -2,6 +2,7 @@ OC.L10N.register(
     "data_request",
     {
     "sent!" : "ส่งแล้ว!",
+    "Request failed" : "คำขอล้มเหลว",
     "No administrator could have been contacted." : "ไม่มีผู้ดูแลระบบที่สามารถติดต่อได้",
     "Personal data export request" : "คำขอการส่งออกข้อมูลส่วนบุคคล",
     "Hello %s," : "สวัสดีคุณ %s",
