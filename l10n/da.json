@@ -5,9 +5,7 @@
     "No administrator could have been contacted." : "Der kunne ikke kontaktes nogen administrator.",
     "Personal data export request" : "Anmodning om eksport af personlige data",
     "Hello %s," : "Hej %s,",
-    "The user %s, identified by user id \"%s\", has requested an export of their personal data. Please take action accordingly." : "Brugeren %s med bruger-ID \"%s\" har anmodet om at få en eksport af sine personlige data. Håndter anmodningen.",
     "Account deletion request" : "Anmodning om sletning af konto",
-    "The user %s, identified by user id \"%s\", has requested to delete their account. Please take action accordingly." : "Brugeren %s med bruger-ID \"%s\" har anmodet om at få sin konto slettet. Håndter anmodningen.",
     "No administrator has set an email address" : "Ingen administrator har angivet en e-mailadresse",
     "Data Request" : "Anmodning om data",
     "Request your data from the admins" : "Anmod om dine data fra administratorerne",
@@ -15,6 +13,8 @@
     "Account" : "Konto",
     "You can request an export of your data or account deletion from the system administrator. This can take up to 30 days." : "Du kan anmode om at få eksporteret dine data eller slettet din konto fra systemadministratoren. Dette kan tage op til 30 dage.",
     "Request data export" : "Anmod om eksport af data",
-    "Request account deletion" : "Anmod om sletning af konto"
+    "Request account deletion" : "Anmod om sletning af konto",
+    "The user %s, identified by user id \"%s\", has requested an export of their personal data. Please take action accordingly." : "Brugeren %s med bruger-ID \"%s\" har anmodet om at få en eksport af sine personlige data. Håndter anmodningen.",
+    "The user %s, identified by user id \"%s\", has requested to delete their account. Please take action accordingly." : "Brugeren %s med bruger-ID \"%s\" har anmodet om at få sin konto slettet. Håndter anmodningen."
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
