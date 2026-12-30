@@ -7,9 +7,7 @@ OC.L10N.register(
     "No administrator could have been contacted." : "هیچ مدیری قابل تماس نبود.",
     "Personal data export request" : "درخواست خروجی داده‌های شخصی",
     "Hello %s," : "سلام %s،",
-    "The user %s, identified by user id \"%s\", has requested an export of their personal data. Please take action accordingly." : "کاربر %s با شناسه کاربری \"%s\" خواستار خروجی داده‌های شخصی خود شده است. لطفاً اقدام لازم را انجام دهید.",
     "Account deletion request" : "درخواست حذف حساب",
-    "The user %s, identified by user id \"%s\", has requested to delete their account. Please take action accordingly." : "کاربر %s با شناسه کاربری \"%s\" درخواست حذف حساب خود را داده است. لطفاً اقدام لازم را انجام دهید.",
     "No administrator has set an email address" : "هیچ مدیری آدرس ایمیلی تنظیم نکرده است",
     "Data Request" : "درخواست داده",
     "Request your data from the admins" : "داده‌های خود را از مدیران درخواست کنید",
@@ -17,6 +15,8 @@ OC.L10N.register(
     "Account" : "حساب",
     "You can request an export of your data or account deletion from the system administrator. This can take up to 30 days." : "می‌توانید خروجی داده‌های خود یا حذف حساب را از مدیر سیستم درخواست کنید. این فرآیند ممکن است تا ۳۰ روز طول بکشد.",
     "Request data export" : "درخواست خروجی داده",
-    "Request account deletion" : "درخواست حذف حساب"
+    "Request account deletion" : "درخواست حذف حساب",
+    "The user %s, identified by user id \"%s\", has requested an export of their personal data. Please take action accordingly." : "کاربر %s با شناسه کاربری \"%s\" خواستار خروجی داده‌های شخصی خود شده است. لطفاً اقدام لازم را انجام دهید.",
+    "The user %s, identified by user id \"%s\", has requested to delete their account. Please take action accordingly." : "کاربر %s با شناسه کاربری \"%s\" درخواست حذف حساب خود را داده است. لطفاً اقدام لازم را انجام دهید."
 },
 "nplurals=2; plural=(n > 1);");
